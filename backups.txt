@@ -1,0 +1,87 @@
+      {/* Hero Section - Full Width */}
+      <main className="w-full px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center py-12 sm:py-16">
+          {/* Sidebar Overlay */}
+          {isSidebarOpen && (
+            <div
+              className="fixed inset-0 z-40 bg-[rgba(0,0,0,0.4)]"
+              onClick={toggleSidebar}
+            />
+          )}
+
+          {/* Sidebar Drawer */}
+          <aside
+            className={`fixed top-0 left-0 z-50 h-full w-64 bg-white shadow-lg transform transition-transform duration-300 ${
+              isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+            }`}
+          >
+            <div className="flex items-center justify-between px-4 py-4 border-b">
+              <h2 className="text-xl font-bold text-gray-800">Menu</h2>
+              <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+                <X className="h-6 w-6" />
+              </Button>
+            </div>
+
+            <nav className="flex flex-col px-4 py-4 space-y-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.name}
+                  href={link.path}
+                  className="text-gray-700 hover:text-blue-600 text-lg font-medium"
+                  onClick={toggleSidebar}
+                >
+                  {link.name}
+                </Link>
+              ))}
+            </nav>
+          </aside>
+          
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-6 text-center md:text-left"
+          >
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
+              Discover the Future of Shopping
+            </h2>
+            <p className="text-gray-600 text-md sm:text-lg">
+              Explore top products with exclusive deals and unmatched
+              convenience.
+            </p>
+            <div className="flex flex-col sm:flex-row justify-center md:justify-start gap-4">
+              <Button asChild className="px-6 py-3 text-lg">
+                <Link href="/products">Shop Now</Link>
+              </Button>
+              <Button variant="outline" className="px-6 py-3 text-lg">
+                <Link href="/about">About us</Link>
+              </Button>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            className="flex justify-center"
+          >
+            <div className="relative w-full max-w-xs sm:max-w-sm md:max-w-md">
+              <Image
+                src={productList[0].images[0]}
+                alt="Hero Product"
+                width={450}
+                height={450}
+                className="rounded-2xl shadow-lg object-cover w-full h-auto"
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1, duration: 0.5 }}
+                className="absolute top-2 right-2 bg-white shadow-md rounded-full p-2"
+              >
+                <ShoppingBag className="w-6 h-6 text-gray-800" />
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </main>
